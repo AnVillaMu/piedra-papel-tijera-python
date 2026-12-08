@@ -1,28 +1,38 @@
-# Proyecto: Piedra, Papel o Tijera (Avance Paso 1)
+# Proyecto: Torneo de Piedra, Papel o Tijera (Paso 2 - Parte 1)
 # Materia: Lógica de Programación
 
 import random
 
-OPCIONES = ["piedra", "papel", "tijera"]
+OPCIONES_VALIDAS = ("piedra", "papel", "tijera")
 
-def mostrar_menu():
-    print("\n=== JUEGO: PIEDRA, PAPEL O TIJERA ===")
-    print("1. Jugar una ronda")
-    print("2. Salir")
+def obtener_jugada_usuario():
+    """Valida la entrada del usuario mediante un bucle while."""
+    while True:
+        entrada = input("\nElige (piedra / papel / tijera) o 'salir': ").lower().strip()
+        if entrada == "salir":
+            return None
+        if entrada in OPCIONES_VALIDAS:
+            return entrada
+        print(f"[Error]: '{entrada}' no es válido. Intenta nuevamente.")
 
-def iniciar_avance():
-    mostrar_menu()
-    opcion = input("Selecciona una opción (1-2): ")
-    
-    if opcion == "1":
-        jugada_usuario = input("Elige piedra, papel o tijera: ").lower().strip()
-        jugada_cpu = random.choice(OPCIONES)
-        print(f"Tú elegiste: {jugada_usuario} | CPU eligió: {jugada_cpu}")
-        print("Lógica de ganador en desarrollo para el Paso 2...")
-    elif opcion == "2":
-        print("Saliendo del programa...")
-    else:
-        print("Opción no válida.")
+def ejecutar_programa():
+    while True:
+        print("\n=== MENÚ PRINCIPAL ===")
+        print("1. Jugar ronda")
+        print("2. Salir")
+        opcion = input("Selecciona una opción (1-2): ").strip()
+
+        if opcion == "1":
+            jugada = obtener_jugada_usuario()
+            if jugada is None:
+                continue
+            cpu = random.choice(OPCIONES_VALIDAS)
+            print(f"Tú: {jugada} | CPU: {cpu}")
+        elif opcion == "2":
+            print("Programa finalizado.")
+            break
+        else:
+            print("[Advertencia]: Opción no reconocida.")
 
 if __name__ == "__main__":
-    iniciar_avance()
+    ejecutar_programa()
